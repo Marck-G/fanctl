@@ -1,0 +1,22 @@
+[Unit]
+Description=Fan Control System
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/fanctl
+Restart=always
+RestartSec=3
+User=root
+Group=root
+
+# Security settings
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/sys/class/hwmon /etc/fanctl.conf /home/*/fanctl.conf
+
+[Install]
+WantedBy=multi-user.target

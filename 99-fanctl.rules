@@ -1,0 +1,12 @@
+# UDEV rule to allow user access to PWM fan control
+# This rule sets permissions for PWM control files to allow non-root access
+
+# Set permissions for hwmon PWM files
+SUBSYSTEM=="hwmon", KERNEL=="hwmon*", ACTION=="add", \
+    SUBSYSTEMS=="platform", KERNELS=="thinkpad_hwmon", \
+    RUN+="/bin/chmod 666 /sys%p/pwm* /sys%p/pwm*_enable"
+
+# Alternative: Create a group-based approach
+# SUBSYSTEM=="hwmon", KERNEL=="hwmon*", ACTION=="add", \
+#     SUBSYSTEMS=="platform", KERNELS=="thinkpad_hwmon", \
+#     GROUP="fanctl", MODE="0660"
